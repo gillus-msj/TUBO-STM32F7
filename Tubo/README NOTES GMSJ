@@ -1,0 +1,17 @@
+ATTENTION : CubeMx ecrase les definitions suivantes :
+
+Dans le fichier ../Drivers/CMSIS/Device/ST/STM32F7xx/Source/Templates/system_stm32f7xx.c :
+!!!!       MAINTENANT : le fichier system_stm32f7xx.c est directement dans Tubo/Src/
+
+	#define VECT_TAB_OFFSET  0x8000 /*!< Vector Table base offset field. TODO: GM ecrasé par cubeMX !!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	#define VECT_TAB_OFFSET  (ADDR_FLASH_SECTOR_5-ADDR_FLASH_SECTOR_0) // GM: Vector Table base offset field == 0x40000
+
+Dans le fichier STM32F746ZGTx_FLASH.ld : (pas sur)
+
+/* Specify the memory areas */
+/*FLASH (rx)      : ORIGIN = 0x08000000, LENGTH = 1024K */
+MEMORY
+{
+FLASH (rx)     : ORIGIN = 0x08040000, LENGTH = 768K
+RAM (xrw)      : ORIGIN = 0x20000000, LENGTH = 320K
+}
